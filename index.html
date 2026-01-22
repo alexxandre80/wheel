@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Roue de la fortune</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎯 Roue de la fortune</h1>
+      <div class="row">
+        <input id="importInput" type="file" accept="application/json" />
+        <button id="themeToggle" class="tag" title="Basculer le thème">Thème</button>
+        <button id="tvToggle" class="tag" title="Mode TV (plein écran)">Mode TV</button>
+        <button id="autoTestBtn" class="tag" title="Simuler l’équité">Autotest équité</button>
+        <button id="exportBtn" class="tag" title="Exporter l'état en JSON">Exporter JSON</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- ROUE + CONTROLES -->
+      <section class="card" id="wheelCard">
+        <!-- Toggle Mute -->
+        <div id="muteToggle" class="audio-toggle" role="button" aria-pressed="false" title="Son actif">
+          <span class="icon off">🔇</span>
+          <span class="switch"><span class="knob"></span></span>
+          <span class="icon on">🔊</span>
+        </div>
+        <div class="wheel-wrap">
+          <div class="pointer"></div>
+          <canvas id="wheel" width="700" height="700"></canvas>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button id="spinBtn" class="btn-primary">Lancer la roue</button>
+          <button id="clearScoresBtn" class="btn-danger">Remise à zéro des scores</button>
+        </div>
+        <div class="footer">
+          <div class="notice" id="status"></div>
+          <div class="tiny" id="storageInfo">État sauvegardé automatiquement.</div>
+        </div>
+      </section>
+
+      <!-- CONFIGURATION -->
+      <section class="card" id="configCard">
+        <p class="section-title">Participants & paramètres</p>
+
+        <div class="row">
+          <input id="nameInput" class="grow" type="text" placeholder="Ajouter un nom (Entrée)" />
+          <button id="addBtn">Ajouter</button>
+        </div>
+        <div style="margin: 8px 0 14px" class="tiny">
+          Astuce : collez une liste de noms séparés par des retours à la ligne.
+        </div>
+
+        <textarea id="bulkArea" placeholder="Coller des noms (un par ligne) puis cliquez ‘Ajouter en masse’"></textarea>
+        <div class="row" style="margin-top:8px">
+          <button id="bulkAddBtn">Ajouter en masse</button>
+          <button id="clearAllBtn" class="btn-danger">Tout supprimer</button>
+        </div>
+
+        <div style="margin-top:16px">
+          <div class="row">
+            <span class="tag">Participants</span>
+            <button id="resetRoundBtn" class="btn-warn">Réinitialiser les participants</button>
+          </div>
+          <div id="participantsList" class="list" style="margin-top:8px"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SCORES -->
+    <section class="card" id="scoreCard" style="margin-top:20px">
+      <p class="section-title">Scores</p>
+      <table>
+        <thead>
+          <tr><th>Nom</th><th>Score</th><th>Dernier tirage</th></tr>
+        </thead>
+        <tbody id="scoreBody"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <div id="bigResult"></div>
+  <!-- Modal Autotest équité -->
+  <div id="testModal">
+    <div id="testBox">
+      <button id="testClose" class="tag">Fermer</button>
+      <h3>Autotest d’équité</h3>
+      <div id="testSummary"></div>
+      <div id="testBody"></div>
+    </div>
+  </div>
+  <!-- Sons -->
+  <audio id="sndSpin" src="spin.wav" preload="auto" playsinline></audio>
+  <audio id="sndWin"  src="win.wav"  preload="auto" playsinline></audio>
+
+</body>
+</html>

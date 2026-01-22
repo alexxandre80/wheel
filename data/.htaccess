@@ -1,0 +1,6 @@
+# Apache 2.4+
+Require all denied
+
+# Compat 2.2 (sans effet en 2.4, mais inoffensif)
+Order allow,deny
+Deny from all

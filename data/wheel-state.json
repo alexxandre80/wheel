@@ -1,0 +1,41 @@
+{
+    "participants": [
+      {"id": "a1b2c3d", "name": "Alice", "active": true},
+      {"id": "e4f5g6h", "name": "Bob", "active": true},
+      {"id": "i7j8k9l", "name": "Charlie", "active": true},
+      {"id": "m1n2o3p", "name": "Diana", "active": true},
+      {"id": "q4r5s6t", "name": "Emma", "active": true},
+      {"id": "u7v8w9x", "name": "Frank", "active": true}
+    ],
+    "scores": {
+    "Alice": {
+      "count": 15,
+      "last": "2026-01-14T08:47:18.996Z"
+    },
+    "Bob": {
+      "count": 12,
+      "last": "2026-01-16T08:47:55.445Z"
+    },
+    "Charlie": {
+      "count": 8,
+      "last": "2026-01-20T08:56:55.230Z"
+    },
+    "Diana": {
+      "count": 12,
+      "last": "2026-01-19T08:54:40.108Z"
+    },
+    "Emma": {
+      "count": 13,
+      "last": "2026-01-21T08:55:39.394Z"
+    },
+    "Frank": {
+      "count": 9,
+      "last": "2025-12-16T08:58:06.269Z"
+    }
+  },
+    "uniqueRound": true,
+    "skipExcludedOnWheel": true,
+    "lastPicked": "Emma",
+    "version": 1
+  }
+  

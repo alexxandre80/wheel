@@ -1,0 +1,24 @@
+# Empêcher l’indexation des dossiers
+Options -Indexes
+
+# Route propre : /api/state -> state.php
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^api/state$ state.php [L,QSA]
+</IfModule>
+
+# En-têtes de sécurité de base
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Referrer-Policy "same-origin"
+# CSP tolérante aux inline (si tu as encore du <style>/<script> dans l'HTML)
+Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'"
+</IfModule>
+
+# Évite les problèmes de cache/etag
+FileETag None
+
+AddType audio/wav .wav
