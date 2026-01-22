@@ -21,18 +21,13 @@ Une application web interactive de roue de la fortune pour sélectionner aléato
 
 ### Option 1 : GitHub Pages (Recommandé pour la démo)
 
-1. Allez dans les **Settings** de votre repository GitHub
-2. Dans la section **Pages**, sélectionnez la branche `main` (ou `master`)
-3. Cliquez sur **Save**
-4. Votre site sera accessible à : `https://votre-username.github.io/wheel/`
-
 **Note** : Sur GitHub Pages, la sauvegarde utilise le localStorage du navigateur (pas de PHP nécessaire).
 
 ### Option 2 : Serveur local avec PHP
 
 1. Clonez le repository :
 ```bash
-git clone https://github.com/votre-username/wheel.git
+git clone https://github.com/alexxandre80/wheel.git
 cd wheel
 ```
 
